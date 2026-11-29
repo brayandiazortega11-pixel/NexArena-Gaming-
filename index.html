@@ -1,0 +1,670 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexArena — Plataforma de Torneos y Comunidades Esports</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Hojas de Estilos Modulares -->
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ==========================================================================
+         SIDEBAR DE NAVEGACIÓN RESPONSIVE
+         ========================================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Marca / Logo -->
+      <div class="brand" onclick="App.navigateTo('dashboard')">
+        <div class="brand-bar"></div>
+        <div class="brand-title">Nex<span>Arena</span></div>
+      </div>
+
+      <!-- Tarjeta Mini de Usuario Activo -->
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebarUserAvatar">GN</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebarUsername">GamerNovato_01</span>
+          <span class="user-badge" id="sidebarUserRank">🌱 Rookie Tier II</span>
+        </div>
+      </div>
+
+      <!-- Menú de Secciones -->
+      <nav class="sidebar-nav">
+        <span class="nav-label">Menú Principal</span>
+        
+        <a class="nav-item active" data-tab="dashboard">
+          <div class="nav-item-left">
+            <span>🏠</span>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a class="nav-item" data-tab="torneos">
+          <div class="nav-item-left">
+            <span>🏆</span>
+            <span>Torneos</span>
+          </div>
+          <span class="nav-pill primary">3 Nuevos</span>
+        </a>
+
+        <a class="nav-item" data-tab="comunidades">
+          <div class="nav-item-left">
+            <span>👥</span>
+            <span>Comunidades</span>
+          </div>
+          <span class="nav-pill green">Mentores</span>
+        </a>
+
+        <a class="nav-item" data-tab="envivo">
+          <div class="nav-item-left">
+            <span>🔴</span>
+            <span>Partidas en Vivo</span>
+          </div>
+          <span class="nav-pill red">LIVE</span>
+        </a>
+
+        <span class="nav-label" style="margin-top: 10px;">Mi Cuenta</span>
+
+        <a class="nav-item" data-tab="perfil">
+          <div class="nav-item-left">
+            <span>👤</span>
+            <span>Mi Perfil & Stats</span>
+          </div>
+        </a>
+      </nav>
+
+      <!-- Alternador de Roles (Jugador / Administrador) -->
+      <div class="role-switcher-box">
+        <p style="font-size: 0.72rem; color: var(--text-dim); margin-bottom: 6px;">Control de Rol Activo:</p>
+        <button class="role-switcher-btn" id="roleToggleBtn">
+          <span>🔄</span>
+          <span id="roleToggleText">Cambiar a Modo Admin</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Fondo oscuro táctil para móviles -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ==========================================================================
+         CONTENEDOR PRINCIPAL & TOPBAR
+         ========================================================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menú">☰</button>
+          
+          <div class="topbar-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="Buscar juegos, torneos para novatos o comunidades..." />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="level-indicator">
+            <span>🌱</span>
+            <span>Nivel: Principiante / Abierto</span>
+          </div>
+
+          <button class="btn-create-tourney admin-only" id="openCreateModal">
+            <span>➕</span>
+            <span>Crear Torneo</span>
+          </button>
+
+          <button class="btn-hero-secondary" id="openAuthModal" style="padding: 8px 14px; font-size: 0.8rem;">
+            <span>🔑</span>
+            <span>Iniciar sesión / Registrarse</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Área de Contenido Dinámico (SPA) -->
+      <main class="content-area">
+
+        <!-- ====================================================================
+             VISTA 1: DASHBOARD PRINCIPAL
+             ==================================================================== -->
+        <section class="view-section active" id="view-dashboard">
+          
+          <!-- Banner Hero Inclusivo -->
+          <div class="hero-banner">
+            <div class="hero-content">
+              <span class="hero-pill">🌱 COPA DE INICIACIÓN DISPONIBLE</span>
+              <h1 class="hero-title">Compite, aprende y gana sin importar tu nivel.</h1>
+              <p class="hero-subtitle">
+                Las otras plataformas se enfocan solo en jugadores profesionales. NexArena te ofrece ligas exclusivas para novatos, mentorías en comunidades y emparejamientos justos por nivel real.
+              </p>
+              <div class="hero-buttons">
+                <button class="btn-hero-primary" onclick="App.navigateTo('torneos')">
+                  🏆 Explorar Torneos de Mi Nivel
+                </button>
+                <button class="btn-hero-secondary" onclick="App.navigateTo('comunidades')">
+                  👥 Encontrar Comunidad de Práctica
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN: JUEGOS EN TENDENCIA CON CARÁTULAS Y VOLTEO 3D (3D FLIP CARDS) -->
+          <div class="section-header">
+            <div class="section-title-wrap">
+              <h2 class="section-title">🎮 Juegos Activos para Torneos</h2>
+              <span class="section-tag">✨ Pasa el cursor o toca para voltear</span>
+            </div>
+            <button class="btn-hero-secondary" style="padding: 6px 14px; font-size: 0.78rem;" onclick="App.navigateTo('torneos')">
+              Ver todos los torneos →
+            </button>
+          </div>
+
+          <!-- Contenedor dinámico de las 6 tarjetas 3D Flip con posters reales -->
+          <div class="games-grid" id="trendingGamesContainer">
+            <!-- Renderizado dinámico vía FlipCards.render() -->
+          </div>
+
+          <!-- SECCIÓN: NEXCLIPS (VIDEOS CORTOS DE LA COMUNIDAD) -->
+          <div class="section-header" style="margin-top: 36px;">
+            <div class="section-title-wrap">
+              <h2 class="section-title">🎬 NexClips: Videos Cortos de la Comunidad</h2>
+              <span class="section-tag" style="background: rgba(74, 222, 128, 0.15); color: var(--accent-green);">Aprende jugadas</span>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--text-dim);">4 destacados hoy</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;">
+            <div class="tourney-card" style="padding: 14px;">
+              <div style="position: relative; width: 100%; height: 110px; background: #131c33; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <span style="font-size: 2rem;">▶</span>
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">0:45</span>
+                <span style="position: absolute; top: 8px; left: 8px; background: #ff4655; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">Valorant</span>
+              </div>
+              <h4 style="font-size: 0.88rem; font-weight: 700; margin-top: 10px;">Guía básica de humos en Bind para novatos</h4>
+              <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">3.4k vistas • Academia Novatos</p>
+            </div>
+
+            <div class="tourney-card" style="padding: 14px;">
+              <div style="position: relative; width: 100%; height: 110px; background: #131c33; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <span style="font-size: 2rem;">▶</span>
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">1:10</span>
+                <span style="position: absolute; top: 8px; left: 8px; background: #0070d6; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">Rocket League</span>
+              </div>
+              <h4 style="font-size: 0.88rem; font-weight: 700; margin-top: 10px;">Cómo defender el arco sin cometer faltas</h4>
+              <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">2.1k vistas • RL Beginners</p>
+            </div>
+
+            <div class="tourney-card" style="padding: 14px;">
+              <div style="position: relative; width: 100%; height: 110px; background: #131c33; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <span style="font-size: 2rem;">▶</span>
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8); font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px;">0:58</span>
+                <span style="position: absolute; top: 8px; left: 8px; background: #c89b3c; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">League of Legends</span>
+              </div>
+              <h4 style="font-size: 0.88rem; font-weight: 700; margin-top: 10px;">Control de visión para tu primer torneo</h4>
+              <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 4px;">4.8k vistas • LoL Tier 4</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             VISTA 2: TORNEOS & GESTIÓN ADMINISTRADOR
+             ==================================================================== -->
+        <section class="view-section" id="view-torneos">
+          
+          <!-- Banner Superior de Administrador -->
+          <div class="hero-banner admin-only" style="padding: 20px 24px; border-color: rgba(245, 158, 11, 0.4); margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 1.8rem;">🛡️</span>
+              <div>
+                <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--accent-orange);">Panel de Control para Administradores</h3>
+                <p style="font-size: 0.82rem; color: var(--text-soft);">Como administrador, puedes crear nuevos torneos o cerrar inscripciones en cualquier momento.</p>
+              </div>
+            </div>
+            <button class="btn-create-tourney" onclick="document.getElementById('createTournamentModal').classList.add('active')" style="background: var(--accent-orange); color: #000; font-weight: 800;">
+              ➕ Publicar Nuevo Torneo
+            </button>
+          </div>
+
+          <!-- Filtros por Nivel de Habilidad -->
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🏆 Torneos Abiertos a Inscripción</h2>
+              <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 2px;">Filtra por tu categoría de habilidad para jugar sin desventajas de rango.</p>
+            </div>
+
+            <!-- Botones de Filtro -->
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn-hero-secondary tourney-filter-btn active" data-filter="all" onclick="Tournaments.setFilter('all')">Todos</button>
+              <button class="btn-hero-secondary tourney-filter-btn" data-filter="rookie" onclick="Tournaments.setFilter('rookie')" style="color: var(--accent-green);">🌱 Solo Novatos / Rookie</button>
+              <button class="btn-hero-secondary tourney-filter-btn" data-filter="intermediate" onclick="Tournaments.setFilter('intermediate')" style="color: var(--accent-cyan);">⚔️ Intermedio</button>
+              <button class="btn-hero-secondary tourney-filter-btn" data-filter="open" onclick="Tournaments.setFilter('open')" style="color: var(--accent-orange);">🔥 Abierto / Pro</button>
+            </div>
+          </div>
+
+          <!-- Grilla de Torneos -->
+          <div class="tourneys-grid" id="tournamentsListContainer">
+            <!-- Renderizado dinámico vía Tournaments.render() -->
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             VISTA 3: COMUNIDADES DE APRENDIZAJE Y PRÁCTICA
+             ==================================================================== -->
+        <section class="view-section" id="view-comunidades">
+          <div class="hero-banner" style="border-color: rgba(74, 222, 128, 0.3);">
+            <div class="hero-content">
+              <span class="hero-pill">🤝 APRENDE EN EQUIPO Y MEJORA TU NIVEL</span>
+              <h2 class="hero-title" style="font-size: 1.6rem;">Comunidades de Práctica y Mentoría</h2>
+              <p class="hero-subtitle">
+                Aquí no compites solo: únete a comunidades creadas por y para jugadores. Participa en entrenamientos guiados por voluntarios y forma escuadra para los torneos.
+              </p>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">👥 Comunidades Destacadas</h2>
+            <span class="section-tag" style="background: rgba(74, 222, 128, 0.15); color: var(--accent-green);">+12,400 Miembros Activos</span>
+          </div>
+
+          <!-- Grilla de Comunidades -->
+          <div class="communities-grid" id="communitiesListContainer">
+            <!-- Renderizado dinámico vía Communities.render() -->
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             VISTA 4: SESIONES EN VIVO & CHAT INTERACTIVO
+             ==================================================================== -->
+        <section class="view-section" id="view-envivo">
+          <div class="section-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="nav-pill red" style="font-size: 0.8rem; padding: 4px 10px;">🔴 EN VIVO</span>
+                <h2 class="section-title">Gran Final Copa Novatos: Valorant 5v5</h2>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 4px;">Sector 7 vs Shadow Phoenix • 1,842 Espectadores</p>
+            </div>
+          </div>
+
+          <div class="live-stream-layout">
+            <!-- Reproductor de Streaming -->
+            <div class="stream-player-box">
+              <div class="video-screen-mock">
+                <!-- Marcador Superior -->
+                <div class="stream-scoreboard">
+                  <div class="team-score" style="color: var(--accent-cyan);">
+                    <span>Sector 7</span>
+                    <span class="score-num">11</span>
+                  </div>
+                  <span style="font-size: 0.75rem; color: var(--text-dim); font-weight: 700;">MAP 2 (SPLIT)</span>
+                  <div class="team-score" style="color: var(--accent-orange);">
+                    <span class="score-num">9</span>
+                    <span>Shadow Phoenix</span>
+                  </div>
+                </div>
+
+                <!-- Título Central del Match -->
+                <div class="video-center-title">
+                  VALORANT NOVICE TOURNAMENT
+                </div>
+
+                <!-- Barra de controles -->
+                <div class="player-controls">
+                  <div style="display: flex; gap: 16px; align-items: center;">
+                    <span style="cursor: pointer;">⏸️ Pausa</span>
+                    <span>🔊 80%</span>
+                    <span style="color: var(--accent-red); font-weight: 700;">🔴 01:24:18</span>
+                  </div>
+                  <div style="display: flex; gap: 14px;">
+                    <span style="color: var(--accent-green); font-weight: 700;">1080p60 HD</span>
+                    <span>⛶ Pantalla Completa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Banner Motivacional para Participar (Requerimiento Clave) -->
+              <div style="padding: 20px 24px; background: var(--bg-card-alt); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                <div>
+                  <h4 style="font-size: 1.05rem; font-weight: 800; color: #fff;">¿Inspirado por esta partida? ¡Tú también puedes jugar!</h4>
+                  <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 2px;">
+                    Los finalistas empezaron en nuestra categoría Rookie hace 2 semanas. Inscríbete al próximo torneo sin requisitos de rango previo.
+                  </p>
+                </div>
+                <button class="btn-hero-primary" onclick="App.navigateTo('torneos')" style="padding: 10px 20px; font-size: 0.85rem;">
+                  🏆 Inscribirme al Próximo Torneo
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel de Chat en Vivo en Tiempo Real -->
+            <div class="live-chat-panel">
+              <div class="chat-header">
+                <span style="font-size: 0.95rem; font-weight: 800;">💬 Chat de la Partida</span>
+                <span style="font-size: 0.7rem; color: var(--accent-green); background: rgba(74, 222, 128, 0.1); padding: 2px 8px; border-radius: 4px;">
+                  🛡️ Moderado
+                </span>
+              </div>
+
+              <div class="chat-messages" id="liveChatMessages">
+                <!-- Mensajes renderizados dinámicamente -->
+              </div>
+
+              <div class="chat-input-box">
+                <input type="text" id="chatInput" placeholder="Escribe un mensaje de apoyo..." />
+                <button class="btn-chat-send" id="chatSendBtn">Enviar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             VISTA 5: PERFIL DEL USUARIO / ADMINISTRADOR (EDITABLE)
+             ==================================================================== -->
+        <section class="view-section" id="view-perfil">
+          
+          <!-- Encabezado de Perfil -->
+          <div class="hero-banner" style="padding: 24px; flex-direction: column; align-items: stretch; gap: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 18px;">
+                <div class="user-avatar" id="profAvatar" style="width: 70px; height: 70px; font-size: 1.6rem;">GN</div>
+                <div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <h2 style="font-size: 1.5rem; font-weight: 800;" id="profGamertag">GamerNovato_01</h2>
+                    <span class="user-badge" id="profTierBadge">🌱 Rookie Tier II</span>
+                  </div>
+                  <p style="font-size: 0.85rem; color: var(--text-soft); margin-top: 4px;" id="profRealName">Brayan Martínez • Miembro desde 2026</p>
+                  <p style="font-size: 0.82rem; color: var(--text-dim); margin-top: 4px;" id="profBio">Aspirante a competir en Valorant y Rocket League. En aprendizaje continuo.</p>
+                </div>
+              </div>
+
+              <button class="role-switcher-btn" onclick="Auth.toggleRole()" style="width: auto; padding: 10px 18px;">
+                <span>🔄</span>
+                <span>Cambiar a Modo Admin</span>
+              </button>
+            </div>
+
+            <!-- Grilla de 4 Métricas / Estadísticas -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 10px;">
+              <div style="background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Ratio de Victoria</span>
+                <span style="font-size: 1.6rem; font-weight: 900; color: var(--accent-green);">68%</span>
+                <span style="font-size: 0.72rem; color: var(--text-soft); display: block;">17V - 8D este mes</span>
+              </div>
+
+              <div style="background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Torneos Jugados</span>
+                <span style="font-size: 1.6rem; font-weight: 900; color: var(--primary);">14</span>
+                <span style="font-size: 0.72rem; color: var(--text-soft); display: block;">10 Rookie • 4 Amateur</span>
+              </div>
+
+              <div style="background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Copas & Podios</span>
+                <span style="font-size: 1.6rem; font-weight: 900; color: var(--accent-orange);">3 🏆</span>
+                <span style="font-size: 0.72rem; color: var(--text-soft); display: block;">2 Oro • 1 Plata</span>
+              </div>
+
+              <div style="background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Práctica en Comunidad</span>
+                <span style="font-size: 1.6rem; font-weight: 900; color: var(--accent-cyan);">48 hrs</span>
+                <span style="font-size: 0.72rem; color: var(--text-soft); display: block;">Talleres y Scrims</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de Edición de Perfil (Requerimiento: "pueda editarlas") -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+            <div class="tourney-card">
+              <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 14px;">⚙️ Editar Datos del Perfil</h3>
+              
+              <form id="profileEditForm">
+                <div class="form-group">
+                  <label class="form-label">GamerTag (Nombre en torneos)</label>
+                  <input type="text" class="form-input" id="editGamertag" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Nombre Completo</label>
+                  <input type="text" class="form-input" id="editName" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Nivel de Habilidad Declarado</label>
+                  <select class="form-select" id="editTier">
+                    <option value="🌱 Rookie Tier I">🌱 Rookie Tier I (Iniciación Total)</option>
+                    <option value="🌱 Rookie Tier II">🌱 Rookie Tier II (Conocimientos Básicos)</option>
+                    <option value="⚔️ Amateur Tier III">⚔️ Amateur Tier III (Intermedio)</option>
+                    <option value="🔥 Veterano / Pro">🔥 Veterano / Pro (Avanzado)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Discord Tag</label>
+                  <input type="text" class="form-input" id="editDiscord" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Biografía</label>
+                  <textarea class="form-textarea" id="editBio" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">💾 Guardar Cambios</button>
+              </form>
+            </div>
+
+            <!-- Historial Reciente y Medallas -->
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="tourney-card">
+                <h3 style="font-size: 1.1rem; font-weight: 800;">📜 Historial Reciente de Torneos</h3>
+                <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="background: var(--bg-input); padding: 10px 14px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <strong style="font-size: 0.85rem;">Copa Rookie Valorant 5v5</strong>
+                      <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Hace 3 días</span>
+                    </div>
+                    <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-orange);">🥇 1er Lugar</span>
+                  </div>
+
+                  <div style="background: var(--bg-input); padding: 10px 14px; border-radius: var(--radius-sm); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <strong style="font-size: 0.85rem;">Rocket League 3v3 Beginner</strong>
+                      <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Hace 1 semana</span>
+                    </div>
+                    <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-cyan);">🥉 Semifinalista</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tourney-card">
+                <h3 style="font-size: 1.1rem; font-weight: 800;">🎖️ Medallas de Juego Limpio</h3>
+                <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-input); padding: 10px; border-radius: var(--radius-sm);">
+                    <span style="font-size: 1.4rem;">🌱</span>
+                    <div>
+                      <strong style="font-size: 0.82rem;">Novato Dedicado</strong>
+                      <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">Completó 5 talleres de entrenamiento en comunidad</span>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-input); padding: 10px; border-radius: var(--radius-sm);">
+                    <span style="font-size: 1.4rem;">🤝</span>
+                    <div>
+                      <strong style="font-size: 0.82rem;">Compañero Ejemplar</strong>
+                      <span style="font-size: 0.72rem; color: var(--text-dim); display: block;">100% de respeto y puntualidad en partidas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: CREAR TORNEO (ADMINISTRADOR)
+       ========================================================================== -->
+  <div class="modal-overlay" id="createTournamentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span>⚡</span>
+          <h3 style="font-size: 1.25rem; font-weight: 800;">Crear Nuevo Torneo</h3>
+        </div>
+        <button class="modal-close-btn" id="closeCreateModal">&times;</button>
+      </div>
+
+      <form id="createTournamentForm">
+        <div class="form-group">
+          <label class="form-label">Nombre del Torneo</label>
+          <input type="text" class="form-input" id="tourneyTitle" placeholder="Ej: Copa Rookie de Verano" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Videojuego</label>
+          <select class="form-select" id="tourneyGame" required>
+            <option value="Valorant">Valorant</option>
+            <option value="Counter-Strike 2">Counter-Strike 2</option>
+            <option value="League of Legends">League of Legends</option>
+            <option value="Rocket League">Rocket League</option>
+            <option value="EA Sports FC 24">EA Sports FC 24</option>
+            <option value="Fortnite">Fortnite</option>
+            <option value="Apex Legends">Apex Legends</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Restricción de Nivel (Inclusividad)</label>
+          <select class="form-select" id="tourneyLevel" required>
+            <option value="rookie">🌱 Solo Novatos / Rookie (Sin Smurfs)</option>
+            <option value="intermediate">⚔️ Intermedio (Hierro a Oro)</option>
+            <option value="open">🔥 Categoría Abierta (Todos los Niveles)</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Bolsa de Premios</label>
+            <input type="text" class="form-input" id="tourneyPrize" placeholder="Ej: $250 USD" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Cupos Máximos</label>
+            <input type="number" class="form-input" id="tourneySlots" value="16" min="4" max="128" required />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Formato</label>
+            <input type="text" class="form-input" id="tourneyFormat" value="Eliminación Directa" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Horario</label>
+            <input type="text" class="form-input" id="tourneyDate" value="Este Sábado, 19:00 hrs" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">🚀 Publicar Torneo y Abrir Inscripciones</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: INICIAR SESIÓN / REGISTRO POR ROLES
+       ========================================================================== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem; font-weight: 800;">Acceso a NexArena</h3>
+        <button class="modal-close-btn" id="closeAuthModal">&times;</button>
+      </div>
+
+      <!-- Selector de pestaña Login / Registro -->
+      <div style="display: flex; gap: 8px; background: var(--bg-input); padding: 4px; border-radius: var(--radius-md); margin-bottom: 20px;">
+        <button id="authTabLogin" class="btn-hero-secondary active" style="flex: 1; text-align: center; font-size: 0.85rem; border: none;">Iniciar Sesión</button>
+        <button id="authTabRegister" class="btn-hero-secondary" style="flex: 1; text-align: center; font-size: 0.85rem; border: none;">Crear Cuenta</button>
+      </div>
+
+      <!-- Formulario Login -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Selecciona tu Rol de Acceso</label>
+          <select class="form-select" id="loginRole">
+            <option value="player">🎮 Jugador / Competidor</option>
+            <option value="admin">🛡️ Administrador de Torneos</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Correo Electrónico</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="gamer@nexarena.gg"  required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••"  required />
+        </div>
+
+        <p style="font-size: 0.74rem; color: var(--text-dim); margin-bottom: 12px;">
+          💡 Cuentas demo: Jugador (<code>gamer@nexarena.gg</code> / <code>123</code>) • Admin (<code>admin@nexarena.gg</code> / <code>admin</code>)
+        </p>
+
+        <button type="submit" class="btn-submit">Ingresar a la Plataforma</button>
+      </form>
+
+      <!-- Formulario Registro -->
+      <form id="registerForm" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Nombre Completo</label>
+          <input type="text" class="form-input" id="regName" placeholder="Tu nombre" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">GamerTag</label>
+          <input type="text" class="form-input" id="regUsername" placeholder="Ej: ProPlayer_99" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Rol Deseado</label>
+          <select class="form-select" id="regRole">
+            <option value="player">🎮 Jugador (Inscribirme a torneos)</option>
+            
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Correo Electrónico</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="tu@correo.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input type="password" class="form-input" id="regPassword" minlength="6" placeholder="Crea una contraseña" required />
+        </div>
+
+        <button type="submit" class="btn-submit">Registrarme y Comenzar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts Modulares -->
+  <script src="js/auth.js"></script>
+<script src="js/flip-cards.js"></script>
+<script src="js/tournaments.js"></script>
+<script src="js/communities.js"></script>
+<script src="js/live.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
+
